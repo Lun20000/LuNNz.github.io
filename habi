@@ -1,12 +1,134 @@
-<SCRIPT LANGUAGE="Javascript">
-<!--
-var Words ="%3C%21DOCTYPE%20html%3E%0A%3Chtml%20lang%3D%22zh-TW%22%3E%0A%3Chead%3E%0A%20%20%20%20%3Cmeta%20charset%3D%22UTF-8%22%3E%0A%20%20%20%20%3Cmeta%20name%3D%22viewport%22%20content%3D%22width%3Ddevice-width%2C%20initial-scale%3D1.0%22%3E%0A%20%20%20%20%3Ctitle%3E%u6B4C%u55AE%u5206%u985E%3C/title%3E%0A%20%20%20%20%3Cscript%20src%3D%22https%3A//unpkg.com/vue@3/dist/vue.global.js%22%3E%3C/script%3E%0A%20%20%20%20%3Cscript%20src%3D%22https%3A//cdn.tailwindcss.com%22%3E%3C/script%3E%0A%20%20%20%20%3Cstyle%3E%0A%20%20%20%20%20%20%20%20body%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20background-color%3A%20%23a78bfa%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20background-image%3A%20linear-gradient%28135deg%2C%20%23a78bfa%200%25%2C%20%237c3aed%20100%25%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20min-height%3A%20100vh%3B%0A%20%20%20%20%20%20%20%20%7D%0A%0A%20%20%20%20%20%20%20%20.song-card%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20transition%3A%20transform%200.2s%3B%0A%20%20%20%20%20%20%20%20%7D%0A%0A%20%20%20%20%20%20%20%20%20%20%20%20.song-card%3Ahover%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20transform%3A%20translateY%28-5px%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%3C/style%3E%0A%3C/head%3E%0A%3Cbody%20class%3D%22p-4%20md%3Ap-8%22%3E%0A%20%20%20%20%3Cdiv%20id%3D%22app%22%20class%3D%22max-w-6xl%20mx-auto%20bg-white/90%20backdrop-blur-md%20rounded-3xl%20shadow-2xl%20p-6%22%3E%0A%20%20%20%20%20%20%20%20%3Ch1%20class%3D%22text-3xl%20font-bold%20text-center%20text-purple-800%20mb-6%22%3E%u54C8%u6BD4%u3109%u6B4C%u55AE%3C/h1%3E%0A%0A%20%20%20%20%20%20%20%20%3C%21--%20%u641C%u5C0B%u8207%u5206%u985E%20--%3E%0A%20%20%20%20%20%20%20%20%3Cdiv%20class%3D%22space-y-4%20mb-8%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cinput%20v-model%3D%22searchQuery%22%20type%3D%22text%22%20placeholder%3D%22%u641C%u5C0B%u6B4C%u66F2%u6216%u6B4C%u624B...%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20class%3D%22w-full%20px-4%20py-3%20rounded-full%20border-2%20border-purple-200%20focus%3Aborder-purple-500%20outline-none%22%3E%0A%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cdiv%20class%3D%22flex%20flex-wrap%20gap-2%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cbutton%20v-for%3D%22tag%20in%20allTags%22%20%3Akey%3D%22tag%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20@click%3D%22toggleTag%28tag%29%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Aclass%3D%22selectedTag%20%3D%3D%3D%20tag%20%3F%20%27bg-purple-600%20text-white%27%20%3A%20%27bg-purple-100%20text-purple-700%27%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20class%3D%22px-4%20py-1%20rounded-full%20text-sm%20font-medium%20hover%3Abg-purple-200%20transition%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7B%7B%20tag%20%7D%7D%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C/button%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C/div%3E%0A%20%20%20%20%20%20%20%20%3C/div%3E%0A%0A%20%20%20%20%20%20%20%20%3Cdiv%20v-if%3D%22loading%22%20class%3D%22text-center%20py-20%20text-purple-600%20font-bold%22%3E%u8CC7%u6599%u8B80%u53D6%u4E2D...%3C/div%3E%0A%0A%20%20%20%20%20%20%20%20%3Cdiv%20v-else%20class%3D%22grid%20grid-cols-1%20md%3Agrid-cols-2%20lg%3Agrid-cols-4%20gap-4%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3Cdiv%20v-for%3D%22song%20in%20filteredSongs%22%20%3Akey%3D%22song%5B%27%u6B4C%u66F2%u540D%u7A31%27%5D%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20class%3D%22song-card%20bg-white%20border%20border-purple-100%20p-4%20rounded-xl%20shadow-sm%20flex%20justify-between%20items-center%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdiv%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdiv%20class%3D%22text-lg%20font-bold%20text-gray-800%22%3E%7B%7B%20song%5B%27%u6B4C%u66F2%u540D%u7A31%27%5D%20%7D%7D%3C/div%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdiv%20class%3D%22text-sm%20text-gray-500%22%3E%7B%7B%20song%5B%27%u6F14%u5531%u8005%u540D%u7A31%27%5D%20%7D%7D%3C/div%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cdiv%20class%3D%22mt-2%20flex%20flex-wrap%20gap-1%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cspan%20v-for%3D%22t%20in%20splitTags%28song%5B%27%u98A8%u683C%u5206%u985E%27%5D%29%22%20%3Akey%3D%22t%22%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20class%3D%22text-%5B10px%5D%20bg-purple-50%20text-purple-500%20px-2%20py-0.5%20rounded%20border%20border-purple-100%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7B%7B%20t%20%7D%7D%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C/span%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C/div%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C/div%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3Cbutton%20@click%3D%22copySong%28song%5B%27%u6B4C%u66F2%u540D%u7A31%27%5D%29%22%20class%3D%22p-2%20hover%3Abg-purple-50%20rounded-full%20transition%20text-xl%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%uD83D%uDCCB%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C/button%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C/div%3E%0A%20%20%20%20%20%20%20%20%3C/div%3E%0A%20%20%20%20%3C/div%3E%0A%0A%20%20%20%20%3Cscript%3E%0A%20%20%20%20%20%20%20%20const%20%7B%20createApp%2C%20ref%2C%20computed%2C%20onMounted%20%7D%20%3D%20Vue%3B%0A%0A%20%20%20%20%20%20%20%20createApp%28%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20setup%28%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20const%20songs%20%3D%20ref%28%5B%5D%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20const%20loading%20%3D%20ref%28true%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20const%20searchQuery%20%3D%20ref%28%27%27%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20const%20selectedTag%20%3D%20ref%28%27%u5168%u90E8%27%29%3B%0A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20const%20apiUrl%20%3D%20%27https%3A//script.google.com/macros/s/AKfycbw6ltGc-7KKzaTzCfF-tbtQr3hYHaf13X3TQIkZ145X38sa6gclGixV2yih22KsHCH0rA/exec%27%3B%0A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20const%20fetchData%20%3D%20async%20%28%29%20%3D%3E%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20try%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20const%20res%20%3D%20await%20fetch%28apiUrl%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20const%20data%20%3D%20await%20res.json%28%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20songs.value%20%3D%20Array.isArray%28data%29%20%3F%20data%20%3A%20%5B%5D%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20console.log%28%22%u8CC7%u6599%u8B80%u53D6%u6210%u529F%3A%22%2C%20songs.value%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7D%20catch%20%28e%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20console.error%28%22%u8B80%u53D6%u5931%u6557%22%2C%20e%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7D%20finally%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20loading.value%20%3D%20false%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7D%3B%0A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20const%20allTags%20%3D%20computed%28%28%29%20%3D%3E%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20const%20tags%20%3D%20new%20Set%28%5B%27%u5168%u90E8%27%5D%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20songs.value.forEach%28s%20%3D%3E%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20const%20tagField%20%3D%20s%5B%27%u98A8%u683C%u5206%u985E%27%5D%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20if%20%28tagField%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20tagField.toString%28%29.split%28/%5B%2C%uFF0C%5Cs%5D+/%29.forEach%28t%20%3D%3E%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20if%20%28t.trim%28%29%29%20tags.add%28t.trim%28%29%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7D%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7D%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20return%20Array.from%28tags%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7D%29%3B%0A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20const%20filteredSongs%20%3D%20computed%28%28%29%20%3D%3E%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20return%20songs.value.filter%28s%20%3D%3E%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20const%20songName%20%3D%20s%5B%27%u6B4C%u66F2%u540D%u7A31%27%5D%20%3F%20s%5B%27%u6B4C%u66F2%u540D%u7A31%27%5D.toString%28%29%20%3A%20%27%27%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20const%20artistName%20%3D%20s%5B%27%u6F14%u5531%u8005%u540D%u7A31%27%5D%20%3F%20s%5B%27%u6F14%u5531%u8005%u540D%u7A31%27%5D.toString%28%29%20%3A%20%27%27%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20const%20tagField%20%3D%20s%5B%27%u98A8%u683C%u5206%u985E%27%5D%20%3F%20s%5B%27%u98A8%u683C%u5206%u985E%27%5D.toString%28%29%20%3A%20%27%27%3B%0A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20const%20matchSearch%20%3D%20songName.includes%28searchQuery.value%29%20%7C%7C%20artistName.includes%28searchQuery.value%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20const%20matchTag%20%3D%20selectedTag.value%20%3D%3D%3D%20%27%u5168%u90E8%27%20%7C%7C%20tagField.includes%28selectedTag.value%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20return%20matchSearch%20%26%26%20matchTag%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7D%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7D%29%3B%0A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20const%20splitTags%20%3D%20%28tagStr%29%20%3D%3E%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20if%20%28%21tagStr%29%20return%20%5B%5D%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20return%20tagStr.toString%28%29.split%28/%5B%2C%uFF0C%5Cs%5D+/%29.filter%28t%20%3D%3E%20t.trim%28%29%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7D%3B%0A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20const%20toggleTag%20%3D%20%28tag%29%20%3D%3E%20selectedTag.value%20%3D%20tag%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20const%20copySong%20%3D%20%28name%29%20%3D%3E%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20navigator.clipboard.writeText%28%60%24%7Bname%7D%60%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20alert%28%60%u5DF2%u8907%u88FD%uFF1A%24%7Bname%7D%60%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7D%3B%0A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20onMounted%28fetchData%29%3B%0A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20return%20%7B%20songs%2C%20loading%2C%20searchQuery%2C%20selectedTag%2C%20allTags%2C%20filteredSongs%2C%20splitTags%2C%20toggleTag%2C%20copySong%20%7D%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%7D%29.mount%28%27%23app%27%29%3B%0A%20%20%20%20%3C/script%3E%0A%3C/body%3E%0A%3C/html%3E"
-function SetNewWords()
-{
-var NewWords;
-NewWords = unescape(Words);
-document.write(NewWords);
-}
-SetNewWords();
--->
-</SCRIPT>
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>歌單分類</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #a78bfa;
+            background-image: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%);
+            min-height: 100vh;
+        }
+
+        .song-card {
+            transition: transform 0.2s;
+        }
+
+            .song-card:hover {
+                transform: translateY(-5px);
+            }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div id="app" class="max-w-6xl mx-auto bg-white/90 backdrop-blur-md rounded-3xl shadow-2xl p-6">
+        <h1 class="text-3xl font-bold text-center text-purple-800 mb-6">哈比ㄉ歌單</h1>
+
+        <!-- 搜尋與分類 -->
+        <div class="space-y-4 mb-8">
+            <input v-model="searchQuery" type="text" placeholder="搜尋歌曲或歌手..."
+                   class="w-full px-4 py-3 rounded-full border-2 border-purple-200 focus:border-purple-500 outline-none">
+
+            <div class="flex flex-wrap gap-2">
+                <button v-for="tag in allTags" :key="tag"
+                        @click="toggleTag(tag)"
+                        :class="selectedTag === tag ? 'bg-purple-600 text-white' : 'bg-purple-100 text-purple-700'"
+                        class="px-4 py-1 rounded-full text-sm font-medium hover:bg-purple-200 transition">
+                    {{ tag }}
+                </button>
+            </div>
+        </div>
+
+        <div v-if="loading" class="text-center py-20 text-purple-600 font-bold">資料讀取中...</div>
+
+        <div v-else class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div v-for="song in filteredSongs" :key="song['歌曲名稱']"
+                 class="song-card bg-white border border-purple-100 p-4 rounded-xl shadow-sm flex justify-between items-center">
+                <div>
+                    <div class="text-lg font-bold text-gray-800">{{ song['歌曲名稱'] }}</div>
+                    <div class="text-sm text-gray-500">{{ song['演唱者名稱'] }}</div>
+                    <div class="mt-2 flex flex-wrap gap-1">
+                        <span v-for="t in splitTags(song['風格分類'])" :key="t"
+                              class="text-[10px] bg-purple-50 text-purple-500 px-2 py-0.5 rounded border border-purple-100">
+                            {{ t }}
+                        </span>
+                    </div>
+                </div>
+                <button @click="copySong(song['歌曲名稱'])" class="p-2 hover:bg-purple-50 rounded-full transition text-xl">
+                    📋
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const { createApp, ref, computed, onMounted } = Vue;
+
+        createApp({
+            setup() {
+                const songs = ref([]);
+                const loading = ref(true);
+                const searchQuery = ref('');
+                const selectedTag = ref('全部');
+
+                const apiUrl = 'https://script.google.com/macros/s/AKfycbw6ltGc-7KKzaTzCfF-tbtQr3hYHaf13X3TQIkZ145X38sa6gclGixV2yih22KsHCH0rA/exec';
+
+                const fetchData = async () => {
+                    try {
+                        const res = await fetch(apiUrl);
+                        const data = await res.json();
+                        songs.value = Array.isArray(data) ? data : [];
+                        console.log("資料讀取成功:", songs.value);
+                    } catch (e) {
+                        console.error("讀取失敗", e);
+                    } finally {
+                        loading.value = false;
+                    }
+                };
+
+                const allTags = computed(() => {
+                    const tags = new Set(['全部']);
+                    songs.value.forEach(s => {
+                        const tagField = s['風格分類'];
+                        if (tagField) {
+                            tagField.toString().split(/[,，\s]+/).forEach(t => {
+                                if (t.trim()) tags.add(t.trim());
+                            });
+                        }
+                    });
+                    return Array.from(tags);
+                });
+
+                const filteredSongs = computed(() => {
+                    return songs.value.filter(s => {
+                        const songName = s['歌曲名稱'] ? s['歌曲名稱'].toString() : '';
+                        const artistName = s['演唱者名稱'] ? s['演唱者名稱'].toString() : '';
+                        const tagField = s['風格分類'] ? s['風格分類'].toString() : '';
+
+                        const matchSearch = songName.includes(searchQuery.value) || artistName.includes(searchQuery.value);
+                        const matchTag = selectedTag.value === '全部' || tagField.includes(selectedTag.value);
+                        return matchSearch && matchTag;
+                    });
+                });
+
+                const splitTags = (tagStr) => {
+                    if (!tagStr) return [];
+                    return tagStr.toString().split(/[,，\s]+/).filter(t => t.trim());
+                };
+
+                const toggleTag = (tag) => selectedTag.value = tag;
+                const copySong = (name) => {
+                    navigator.clipboard.writeText(`${name}`);
+                    alert(`已複製：${name}`);
+                };
+
+                onMounted(fetchData);
+
+                return { songs, loading, searchQuery, selectedTag, allTags, filteredSongs, splitTags, toggleTag, copySong };
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>
